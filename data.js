@@ -1,0 +1,185 @@
+// ============================================================
+// tmk.y データ置き場
+// キャラクター・シナリオ・プレイマップ・リンクはここを編集します。
+// 項目を増やすときは、{ ... }, のひとかたまりをコピーして
+// 中身を書き換えてください（詳しくは README.md）。
+// ============================================================
+
+const TAKUHOKO_URL = "https://takuhoko.vercel.app/p/p400wgjh9seem8z5?view=calendar";
+
+// ---- キャラクター -------------------------------------------------
+// color: その子のテーマカラー / initial: アイコンに入れる一文字
+// page: キャラ個別ページへの相対パス。まだ無い子は null（「準備中」表示）
+const CHARACTERS = [
+  {
+    name: "花筏 綴抄",
+    reading: "はないかだ てっしょう",
+    ageSex: "年齢不詳・男",
+    job: "甘味処店員・殺し屋",
+    birthday: "4月6日",
+    pronouns: "僕・あなた",
+    personality: "マイペース・おだやか",
+    era: "現代",
+    system: "CoC7",
+    scenarios: ["四季送り"],
+    color: "#e58aa5",
+    initial: "綴",
+    page: "characters/hanaikada.html",
+  },
+  {
+    name: "ザイデ＝ウーラヌス",
+    reading: "ざいで・うーらぬす",
+    ageSex: "31歳・男",
+    job: "時計技師",
+    birthday: "1月21日",
+    pronouns: "僕・さん付け",
+    personality: "苦労人気質・マイペース",
+    era: "特殊",
+    system: "CoC6",
+    scenarios: ["ラプラスのクォーター達", "アナタのネコは月にいる"],
+    color: "#5b7fb8",
+    initial: "ザ",
+    page: null,
+  },
+  {
+    name: "不言",
+    reading: "いわず",
+    ageSex: "24歳・男",
+    job: "信者",
+    birthday: "2月20日",
+    pronouns: "俺・お前",
+    personality: "マイペース・頑固",
+    era: "現代",
+    system: "CoC6",
+    scenarios: ["鰯と柊"],
+    color: "#7a6fa0",
+    initial: "不",
+    page: null,
+  },
+  {
+    name: "有名坂 柊都",
+    reading: "ありなさか しゅうと",
+    ageSex: "20歳・男",
+    job: "大学生",
+    birthday: "4月26日",
+    pronouns: "俺・お前",
+    personality: "おだやか",
+    era: "現代",
+    system: "CoC6",
+    scenarios: ["辜月のN"],
+    color: "#d99a3d",
+    initial: "柊",
+    page: null,
+  },
+  {
+    name: "Welte・Dumortierite",
+    reading: "うぇるて・でゅもるちぇらいと",
+    ageSex: "23歳・男",
+    job: "天使・営業事務",
+    birthday: "2月29日",
+    pronouns: "俺・君",
+    personality: "マイペース・人類愛",
+    era: "現代",
+    system: "CoC6",
+    scenarios: ["エンジェル・デビル・インプロパー"],
+    color: "#c9b458",
+    initial: "W",
+    page: null,
+  },
+  {
+    name: "ネツァクス・T・コラプシス",
+    reading: "ねつぁくす・とらほど・こらぷしす",
+    ageSex: "20歳・女",
+    job: "原初のアルカナ",
+    birthday: "1月1日",
+    pronouns: "私・さん付け",
+    personality: "自己犠牲・ネガティブ",
+    era: "特殊",
+    system: "CoC6",
+    scenarios: ["GODARCA"],
+    color: "#9b5de5",
+    initial: "ネ",
+    page: null,
+  },
+  {
+    name: "有寿 仁凪",
+    reading: "ありす にいな",
+    ageSex: "24歳・女",
+    job: "刑事",
+    birthday: "5月4日",
+    pronouns: "私・さん付け",
+    personality: "マイペース・常時狂気",
+    era: "現代",
+    system: "CoC7",
+    scenarios: ["プルガトリウムの夜"],
+    color: "#c94f4f",
+    initial: "凪",
+    page: null,
+  },
+];
+
+// ---- 通過シナリオ -------------------------------------------------
+// status: 「継続中」「生還」など。行を押すと takuhoko へ飛びます。
+const SCENARIOS = [
+  { title: "四季送り", system: "CoC7", pc: "花筏 綴抄", status: "継続中" },
+  { title: "GODARCA", system: "CoC6", pc: "ネツァクス・T・コラプシス", status: "通過" },
+  { title: "プルガトリウムの夜", system: "CoC7", pc: "有寿 仁凪", status: "通過" },
+  { title: "辜月のN", system: "CoC6", pc: "有名坂 柊都", status: "通過" },
+  { title: "鰯と柊", system: "CoC6", pc: "不言", status: "通過" },
+  { title: "ラプラスのクォーター達", system: "CoC6", pc: "ザイデ＝ウーラヌス", status: "通過" },
+  { title: "エンジェル・デビル・インプロパー", system: "CoC6", pc: "Welte・Dumortierite", status: "通過" },
+];
+
+// ---- プレイマップ（好き要素） -------------------------------------
+// value: 0〜5。マス目の色は自動で付きます。
+const PLAYMAP = [
+  { label: "クラシック", value: 5 },
+  { label: "PvP", value: 3 },
+  { label: "秘匿", value: 5 },
+  { label: "高難易度", value: 4 },
+  { label: "高ロスト", value: 5 },
+  { label: "ホラー", value: 4 },
+  { label: "シティ", value: 5 },
+  { label: "クローズド", value: 5 },
+  { label: "エモ", value: 4 },
+  { label: "恋愛", value: 4 },
+  { label: "うちよそ", value: 5 },
+  { label: "戦闘", value: 4 },
+  { label: "推理", value: 4 },
+  { label: "ギャグ", value: 5 },
+  { label: "RP", value: 4 },
+  { label: "友情", value: 5 },
+  { label: "バディ", value: 5 },
+];
+
+// ---- リンク集 -------------------------------------------------------
+const LINK_GROUPS = [
+  {
+    title: "SNS",
+    links: [
+      { name: "X", url: "https://x.com/non_naruy" },
+      { name: "mixi2", url: "https://mixi.social/@yourann" },
+      { name: "卓すきー", url: "https://takusuki.com/@yourann" },
+      { name: "Misskey", url: "https://misskey.io/@yourann" },
+    ],
+  },
+  {
+    title: "Illust",
+    links: [
+      { name: "クロスフォリオ", url: "https://xfolio.jp/portfolio/non_naruy" },
+      { name: "ポイピク", url: "https://poipiku.com/6061154/" },
+    ],
+  },
+  {
+    title: "Commission",
+    links: [{ name: "Skeb", url: "https://skeb.jp/@non_naruy" }],
+  },
+  {
+    title: "TRPG",
+    links: [
+      { name: "takuhoko（卓報告・PC一覧・カレンダー）", url: TAKUHOKO_URL },
+      { name: "Tacul（詳しいTRPGプロフィール）", url: "https://takul.app/u/non_naruy/trpg" },
+      { name: "日程・シナリオなど（Notion）", url: "https://prickly-pyroraptor-dbe.notion.site/TRPG-1d3cc9073ee180789446ef30cdc94df8" },
+    ],
+  },
+];
