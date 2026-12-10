@@ -24,6 +24,7 @@ const CHARACTERS = [
     scenarios: ["四季送り"],
     color: "#e58aa5",
     initial: "綴",
+    image: "images/hanaikada.jpg",
     page: "characters/hanaikada.html",
   },
   {
@@ -39,6 +40,7 @@ const CHARACTERS = [
     scenarios: ["ラプラスのクォーター達", "アナタのネコは月にいる"],
     color: "#5b7fb8",
     initial: "ザ",
+    image: "images/zaide.jpg",
     page: null,
   },
   {
@@ -54,6 +56,7 @@ const CHARACTERS = [
     scenarios: ["鰯と柊"],
     color: "#7a6fa0",
     initial: "不",
+    image: "images/iwazu.jpg",
     page: null,
   },
   {
@@ -69,6 +72,7 @@ const CHARACTERS = [
     scenarios: ["辜月のN"],
     color: "#d99a3d",
     initial: "柊",
+    image: "images/arinasaka.jpg",
     page: null,
   },
   {
@@ -84,6 +88,7 @@ const CHARACTERS = [
     scenarios: ["エンジェル・デビル・インプロパー"],
     color: "#c9b458",
     initial: "W",
+    image: "images/welte.jpg",
     page: null,
   },
   {
@@ -99,6 +104,7 @@ const CHARACTERS = [
     scenarios: ["GODARCA"],
     color: "#9b5de5",
     initial: "ネ",
+    image: "images/netzach.jpg",
     page: null,
   },
   {
@@ -114,6 +120,7 @@ const CHARACTERS = [
     scenarios: ["プルガトリウムの夜"],
     color: "#c94f4f",
     initial: "凪",
+    image: "images/arisu.jpg",
     page: null,
   },
 ];

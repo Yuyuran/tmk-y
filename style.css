@@ -674,3 +674,18 @@ a.icon-tile:hover .icon {
   .scenario-row { flex-wrap: wrap; }
   .scenario-row .status { margin-left: 0; }
 }
+
+/* 実イラスト */
+.icon-tile .icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+.art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

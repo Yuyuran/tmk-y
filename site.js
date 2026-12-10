@@ -18,10 +18,17 @@
       tile.title = pc.name + "（" + pc.reading + "）";
 
       var icon = el("span", "icon", pc.initial);
-      // テーマカラーを少し薄めた地色＋濃いめの文字色の組み合わせも選べるよう、
-      // ここでは地色＝テーマカラー、文字＝白にしています。
       icon.style.background =
         "linear-gradient(160deg, " + pc.color + ", " + pc.color + "cc)";
+      if (pc.image) {
+        var img = document.createElement("img");
+        img.src = pc.image;
+        img.alt = pc.name;
+        img.loading = "lazy";
+        img.onerror = function () { img.remove(); };
+        icon.textContent = "";
+        icon.appendChild(img);
+      }
       tile.appendChild(icon);
       tile.appendChild(el("span", "name", pc.name));
       tile.appendChild(el("span", "sys", pc.system + " / " + pc.era));
