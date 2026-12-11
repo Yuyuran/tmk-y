@@ -190,3 +190,12 @@ const LINK_GROUPS = [
     ],
   },
 ];
+
+// ---- イラストギャラリー -------------------------------------------
+// 絵を増やすときは、画像ファイルを images/gallery/ に置いて、
+// 下の [ ] の中に { src: "images/gallery/ファイル名.jpg", title: "題名" },
+// の1行を足してください。title は無くても大丈夫です（"" にする）。
+// 新しい絵を上に足していくと、新しい順に並びます。
+const GALLERY = [
+  // { src: "images/gallery/example.jpg", title: "例" },
+];

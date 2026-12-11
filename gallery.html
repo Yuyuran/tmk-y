@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イラスト — tmk.y</title>
+<meta name="description" content="柳ゆらんのイラスト置き場。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <span class="shelf-label">PERSONAL STORAGE</span>
+    <h1>tmk.y</h1>
+    <p class="subtitle">TEN NI MAIFURU KAGURAUTA</p>
+  </header>
+
+  <section class="card" data-tab="FILE 02">
+    <h2><span class="blink">▶</span>イラスト <span class="en">GALLERY</span></h2>
+    <p class="note">描いた絵の保管棚。押すと大きく開きます。</p>
+    <div class="gallery" id="gallery"></div>
+    <p class="gallery-empty" id="gallery-empty">まだ棚は空っぽです。少しずつ並べていきます。</p>
+  </section>
+
+  <footer class="site-foot">
+    <a class="back-door" href="index.html">← 入り口に戻る</a>
+    <div class="copy">Copyright © tmk.y</div>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" aria-label="閉じる">×</button>
+  <img id="lightbox-img" alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

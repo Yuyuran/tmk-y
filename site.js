@@ -88,4 +88,41 @@
       groups.appendChild(box);
     });
   }
+  /* ---- イラストギャラリー ---- */
+  var gallery = document.getElementById("gallery");
+  if (gallery && typeof GALLERY !== "undefined") {
+    var empty = document.getElementById("gallery-empty");
+    if (GALLERY.length && empty) empty.hidden = true;
+    GALLERY.forEach(function (art) {
+      var fig = el("figure", "gallery-item");
+      var img = document.createElement("img");
+      img.src = art.src;
+      img.alt = art.title || "";
+      img.loading = "lazy";
+      img.onerror = function () { fig.remove(); };
+      fig.appendChild(img);
+      if (art.title) fig.appendChild(el("figcaption", "", art.title));
+      fig.addEventListener("click", function () { openLightbox(art); });
+      gallery.appendChild(fig);
+    });
+  }
+
+  var lightbox = document.getElementById("lightbox");
+  function openLightbox(art) {
+    if (!lightbox) return;
+    var img = document.getElementById("lightbox-img");
+    img.src = art.src;
+    img.alt = art.title || "";
+    document.getElementById("lightbox-caption").textContent = art.title || "";
+    lightbox.hidden = false;
+  }
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox || e.target.id === "lightbox-close") lightbox.hidden = true;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") lightbox.hidden = true;
+    });
+  }
+
 })();
