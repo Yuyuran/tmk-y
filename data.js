@@ -197,5 +197,5 @@ const LINK_GROUPS = [
 // の1行を足してください。title は無くても大丈夫です（"" にする）。
 // 新しい絵を上に足していくと、新しい順に並びます。
 const GALLERY = [
-  // { src: "images/gallery/example.jpg", title: "例" },
+  { src: "images/gallery/christmas-trio.jpg", title: "" },
 ];
