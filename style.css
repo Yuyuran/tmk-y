@@ -897,3 +897,5 @@ a.icon-tile:hover .icon {
 }
 .wrap .dog-note .paw { color: var(--green, #17b88a); }
 html { scroll-behavior: smooth; }
+
+body { overflow-x: hidden; }
