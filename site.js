@@ -159,6 +159,16 @@
           body.textContent = f.body;
           card.appendChild(body);
         }
+        if (f.url) {
+          var linkP = el("p", "frag-link");
+          var a = document.createElement("a");
+          a.href = f.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "全文は伏せったーで →";
+          linkP.appendChild(a);
+          card.appendChild(linkP);
+        }
         if (f.date) card.appendChild(el("p", "frag-date", f.date));
         fragList.appendChild(card);
       });

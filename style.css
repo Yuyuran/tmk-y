@@ -824,3 +824,5 @@ a.icon-tile:hover .icon {
   opacity: .65;
   text-align: right;
 }
+.frag-link { margin: 8px 0 0; }
+.frag-link a { font-weight: 700; }
