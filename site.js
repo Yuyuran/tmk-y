@@ -125,4 +125,66 @@
     });
   }
 
+  /* ---- 欠片（FRAGMENTS） ---- */
+  var fragList = document.getElementById("frag-list");
+  if (fragList && typeof FRAGMENTS !== "undefined") {
+    var fragEmpty = document.getElementById("frag-empty");
+    if (FRAGMENTS.length && fragEmpty) fragEmpty.hidden = true;
+
+    var scenarios = [];
+    FRAGMENTS.forEach(function (f) {
+      if (f.scenario && scenarios.indexOf(f.scenario) < 0) scenarios.push(f.scenario);
+    });
+
+    var filterBox = document.getElementById("frag-filter");
+    var active = null;
+
+    function flagMark(ok) { return ok ? "⭕" : "❌"; }
+
+    function renderFrags() {
+      fragList.innerHTML = "";
+      FRAGMENTS.forEach(function (f) {
+        if (active && f.scenario !== active) return;
+        var card = el("article", "frag-card");
+        var head = el("div", "frag-head");
+        head.appendChild(el("span", "frag-scenario", f.scenario || ""));
+        if (f.kind) head.appendChild(el("span", "frag-kind", f.kind));
+        card.appendChild(head);
+        if (f.title) card.appendChild(el("h3", "frag-title", f.title));
+        var fl = f.flags || {};
+        card.appendChild(el("p", "frag-flags",
+          "現行" + flagMark(fl.current) + " / 未通過" + flagMark(fl.unplayed) + " / 自陣・相方" + flagMark(fl.party)));
+        if (f.body) {
+          var body = el("p", "frag-body");
+          body.textContent = f.body;
+          card.appendChild(body);
+        }
+        if (f.date) card.appendChild(el("p", "frag-date", f.date));
+        fragList.appendChild(card);
+      });
+    }
+
+    if (filterBox && scenarios.length > 1) {
+      var allChip = el("button", "frag-chip is-active", "全部");
+      allChip.addEventListener("click", function () {
+        active = null;
+        filterBox.querySelectorAll(".frag-chip").forEach(function (c) { c.classList.remove("is-active"); });
+        allChip.classList.add("is-active");
+        renderFrags();
+      });
+      filterBox.appendChild(allChip);
+      scenarios.forEach(function (name) {
+        var chip = el("button", "frag-chip", name);
+        chip.addEventListener("click", function () {
+          active = name;
+          filterBox.querySelectorAll(".frag-chip").forEach(function (c) { c.classList.remove("is-active"); });
+          chip.classList.add("is-active");
+          renderFrags();
+        });
+        filterBox.appendChild(chip);
+      });
+    }
+    renderFrags();
+  }
+
 })();

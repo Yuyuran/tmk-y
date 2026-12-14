@@ -199,3 +199,18 @@ const LINK_GROUPS = [
 const GALLERY = [
   { src: "images/gallery/009698836_zsy46mGJK.jpeg", title: "" },
 ];
+
+// ---- 欠片（感想・呟き） -------------------------------------------
+// 増やすときは下の [ ] の中に次の形で足してください。新しいものを上に。
+// {
+//   scenario: "シナリオ名",
+//   kind: "感想",            // 感想 / 呟き / 落書き など自由
+//   title: "見出し",          // 無ければ ""
+//   body: "本文。改行は \n で入ります。",
+//   date: "2026-12-14",
+//   flags: { current: true, unplayed: false, party: true },
+//   // flags はネタバレ可否。current=現行中でも読んでOK /
+//   // unplayed=未通過でも読んでOK / party=自陣・相方なら読んでOK
+// },
+const FRAGMENTS = [
+];

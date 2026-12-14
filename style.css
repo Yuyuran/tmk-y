@@ -757,3 +757,70 @@ a.icon-tile:hover .icon {
   margin-top: 4px;
   font-weight: 700;
 }
+
+/* 欠片（FRAGMENTS） */
+.frag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.frag-chip {
+  font: inherit;
+  font-size: .85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--navy, #1e3a8a);
+  background: #fff;
+  color: var(--navy, #1e3a8a);
+  cursor: pointer;
+}
+.frag-chip.is-active {
+  background: var(--navy, #1e3a8a);
+  color: #fff;
+}
+.frag-card {
+  background: #fff;
+  border: 2px solid var(--navy, #1e3a8a);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  text-align: left;
+}
+.frag-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.frag-scenario {
+  font-family: "DotGothic16", sans-serif;
+  color: var(--navy, #1e3a8a);
+}
+.frag-kind {
+  font-size: .78rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e9eef8;
+  color: var(--navy, #1e3a8a);
+}
+.frag-title {
+  margin: 8px 0 4px;
+  font-size: 1.05rem;
+}
+.frag-flags {
+  margin: 4px 0;
+  font-size: .85rem;
+  opacity: .85;
+}
+.frag-body {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.frag-date {
+  margin: 4px 0 0;
+  font-size: .8rem;
+  opacity: .65;
+  text-align: right;
+}
