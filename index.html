@@ -11,18 +11,27 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="site-head">
+  <header class="hero">
     <span class="shelf-label">PERSONAL STORAGE</span>
     <h1>tmk.y</h1>
     <p class="subtitle">TEN NI MAIFURU KAGURAUTA</p>
-    <p class="intro">一次創作、TRPGで遊んだ記録をまとめておく場所です。</p>
-    <p class="dog-note"><span class="paw">🐾</span> 管理人：柳ゆらん（絵を描く自称いぬ）</p>
+    <nav class="hero-menu">
+      <a href="#characters">キャラクター</a>
+      <a href="gallery.html">イラスト</a>
+      <a href="pieces.html">ピース</a>
+      <a href="#scenarios">通過シナリオ</a>
+      <a href="#status">プロフィール</a>
+      <a href="#links">リンク集</a>
+    </nav>
   </header>
 
+<div class="wrap">
+  <p class="intro">一次創作、TRPGで遊んだ記録をまとめておく場所です。</p>
+  <p class="dog-note"><span class="paw">🐾</span> 管理人：柳ゆらん（絵を描く自称いぬ）</p>
+
   <!-- キャラクター -->
-  <section class="card" data-tab="FILE 01">
+  <section class="card" data-tab="FILE 01" id="characters">
     <h2><span class="blink">▶</span>キャラクター <span class="en">CHARACTERS</span></h2>
     <p class="note">うちのこたちの保管棚。アイコンからその子のファイルへどうぞ。</p>
     <div class="icon-wall" id="icon-wall"></div>
@@ -46,7 +55,7 @@
   </section>
 
   <!-- 通過シナリオ -->
-  <section class="card" data-tab="FILE 04">
+  <section class="card" data-tab="FILE 04" id="scenarios">
     <h2><span class="blink">▶</span>通過シナリオ一覧 <span class="en">SCENARIO LOG</span></h2>
     <p class="note">遊んだ記録の目次。行を押すと takuhoko の卓報告へ飛びます。</p>
     <div class="scenario-list" id="scenario-list"></div>
@@ -56,7 +65,7 @@
   </section>
 
   <!-- TRPGプロフィール -->
-  <section class="card" data-tab="FILE 05">
+  <section class="card" data-tab="FILE 05" id="status">
     <h2><span class="blink">▶</span>TRPGプロフィール <span class="en">STATUS</span></h2>
     <p class="note">同卓の参考に。詳しい版は Tacul にもあります。</p>
 
@@ -89,7 +98,7 @@
   </section>
 
   <!-- リンク集 -->
-  <section class="card" data-tab="FILE 06">
+  <section class="card" data-tab="FILE 06" id="links">
     <h2><span class="blink">▶</span>リンク集 <span class="en">WORLD MAP</span></h2>
     <p class="note">行き先を選ぶ。</p>
     <div class="link-groups" id="link-groups"></div>

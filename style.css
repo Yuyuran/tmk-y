@@ -826,3 +826,74 @@ a.icon-tile:hover .icon {
 }
 .frag-link { margin: 8px 0 0; }
 .frag-link a { font-weight: 700; }
+
+/* 曲線ヒーロー（Pukuri参考） */
+.hero {
+  text-align: center;
+  background: var(--navy, #1e3a8a);
+  color: #fff;
+  padding: 64px 16px 84px;
+  border-radius: 0 0 50% 50% / 0 0 72px 72px;
+  margin: 0 -12% 8px;
+}
+.hero .shelf-label {
+  display: inline-block;
+  font-family: "DotGothic16", sans-serif;
+  font-size: 12px;
+  letter-spacing: .35em;
+  color: #7ee2c0;
+  border: 1px dashed #7ee2c0;
+  border-radius: 999px;
+  padding: 4px 14px 4px calc(14px + .35em);
+}
+.hero h1 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(52px, 14vw, 84px);
+  line-height: 1.05;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  color: #fff;
+  margin: 18px 0 6px;
+}
+.hero .subtitle {
+  font-family: "Anton", sans-serif;
+  font-size: 13px;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  color: #c9d8f5;
+  margin: 0;
+}
+.hero-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  margin-top: 30px;
+}
+.hero-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: .12em;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+.hero-menu a:hover {
+  color: #7ee2c0;
+  border-bottom-color: #7ee2c0;
+}
+.wrap .intro {
+  text-align: center;
+  margin: 26px auto 0;
+  max-width: 30em;
+  font-size: 14.5px;
+}
+.wrap .dog-note {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft, #5a6b8a);
+}
+.wrap .dog-note .paw { color: var(--green, #17b88a); }
+html { scroll-behavior: smooth; }
