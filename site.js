@@ -197,4 +197,40 @@
     renderFrags();
   }
 
+  /* ---- スクロールで出てくるメニューバー ---- */
+  (function () {
+    var prefix = location.pathname.indexOf("/characters/") >= 0 ? "../" : "";
+    var bar = el("nav", "menu-bar");
+    var logo = document.createElement("a");
+    logo.className = "menu-bar-logo";
+    logo.href = prefix + "index.html";
+    logo.textContent = "tmk.y";
+    bar.appendChild(logo);
+    var links = [
+      ["キャラクター", prefix + "index.html#characters"],
+      ["イラスト", prefix + "gallery.html"],
+      ["ピース", prefix + "pieces.html"],
+      ["通過シナリオ", prefix + "index.html#scenarios"],
+      ["プロフィール", prefix + "index.html#status"],
+      ["リンク集", prefix + "index.html#links"]
+    ];
+    var menu = el("div", "menu-bar-links");
+    links.forEach(function (pair) {
+      var a = document.createElement("a");
+      a.href = pair[1];
+      a.textContent = pair[0];
+      menu.appendChild(a);
+    });
+    bar.appendChild(menu);
+    document.body.appendChild(bar);
+
+    function onScroll() {
+      var hero = document.querySelector(".hero");
+      var threshold = hero ? hero.offsetHeight * 0.75 : 320;
+      bar.classList.toggle("is-visible", window.scrollY > threshold);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+
 })();

@@ -899,3 +899,49 @@ a.icon-tile:hover .icon {
 html { scroll-behavior: smooth; }
 
 body { overflow-x: hidden; }
+
+/* スクロールで出てくるメニューバー */
+.menu-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 20px;
+  background: rgba(30, 58, 138, .94);
+  backdrop-filter: blur(6px);
+  transform: translateY(-110%);
+  transition: transform .35s ease;
+}
+.menu-bar.is-visible { transform: translateY(0); }
+.menu-bar-logo {
+  font-family: "Anton", sans-serif;
+  letter-spacing: .14em;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  flex: none;
+}
+.menu-bar-links {
+  display: flex;
+  gap: 4px 18px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.menu-bar-links::-webkit-scrollbar { display: none; }
+.menu-bar-links a {
+  color: #dbe6fb;
+  text-decoration: none;
+  font-size: 13.5px;
+  letter-spacing: .08em;
+  padding: 4px 2px;
+}
+.menu-bar-links a:hover { color: #7ee2c0; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-bar { transition: none; }
+  html { scroll-behavior: auto; }
+}
