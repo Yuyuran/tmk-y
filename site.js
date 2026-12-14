@@ -197,59 +197,47 @@
     renderFrags();
   }
 
-  /* ---- スクロールで左に寄るメニュー（Pukuri参考） ---- */
+  /* ---- スクロールで左に降りてくるメニュー（Pukuri参考） ---- */
   (function () {
     var prefix = location.pathname.indexOf("/characters/") >= 0 ? "../" : "";
     var hero = document.querySelector(".hero");
-    var pill = hero;
-    if (!pill) {
-      pill = el("nav", "menu-pill");
-      var logo = document.createElement("a");
-      logo.className = "menu-pill-logo";
-      logo.href = prefix + "index.html";
-      logo.textContent = "tmk.y";
-      pill.appendChild(logo);
-      var menu = el("div", "hero-menu");
-      [
-        ["キャラクター", prefix + "index.html#characters"],
-        ["イラスト", prefix + "gallery.html"],
-        ["ピース", prefix + "pieces.html"],
-        ["通過シナリオ", prefix + "index.html#scenarios"],
-        ["プロフィール", prefix + "index.html#status"],
-        ["リンク集", prefix + "index.html#links"]
-      ].forEach(function (pair) {
-        var a = document.createElement("a");
-        a.href = pair[1];
-        a.textContent = pair[0];
-        menu.appendChild(a);
-      });
-      pill.appendChild(menu);
-      document.body.appendChild(pill);
-    }
+    var pill = el("nav", "menu-pill");
+    var logo = document.createElement("a");
+    logo.className = "menu-pill-logo";
+    logo.href = prefix + "index.html";
+    logo.textContent = "tmk.y";
+    pill.appendChild(logo);
+    var menu = el("div", "hero-menu");
+    [
+      ["キャラクター", prefix + "index.html#characters"],
+      ["イラスト", prefix + "gallery.html"],
+      ["ピース", prefix + "pieces.html"],
+      ["通過シナリオ", prefix + "index.html#scenarios"],
+      ["プロフィール", prefix + "index.html#status"],
+      ["リンク集", prefix + "index.html#links"]
+    ].forEach(function (pair) {
+      var a = document.createElement("a");
+      a.href = pair[1];
+      a.textContent = pair[0];
+      menu.appendChild(a);
+    });
+    pill.appendChild(menu);
+    document.body.appendChild(pill);
+
     var toggler = el("button", "menu-toggler");
     toggler.setAttribute("aria-label", "メニュー");
     document.body.appendChild(toggler);
+    toggler.addEventListener("click", function () {
+      pill.classList.toggle("open");
+    });
 
-    var spacer = null;
-    if (hero) {
-      spacer = document.createElement("div");
-      hero.parentNode.insertBefore(spacer, hero.nextSibling);
-    }
     function onScroll() {
       var threshold = hero ? window.innerHeight * 0.45 : 320;
       var scrolled = window.scrollY >= threshold;
-      if (hero && spacer) {
-        spacer.style.height = scrolled ? hero.offsetHeight + "px" : "0";
-        if (!scrolled) spacer.style.height = "0";
-        else if (!hero.classList.contains("scroll")) spacer.style.height = hero.offsetHeight + "px";
-      }
       pill.classList.toggle("scroll", scrolled);
       toggler.classList.toggle("scroll", scrolled);
       if (!scrolled) pill.classList.remove("open");
     }
-    toggler.addEventListener("click", function () {
-      pill.classList.toggle("open");
-    });
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   })();
