@@ -185,8 +185,6 @@ const LINK_GROUPS = [
     title: "TRPG",
     links: [
       { name: "takuhoko（卓報告・PC一覧・カレンダー）", url: TAKUHOKO_URL },
-      { name: "Tacul（詳しいTRPGプロフィール）", url: "https://takul.app/u/non_naruy/trpg" },
-      { name: "日程・シナリオなど（Notion）", url: "https://prickly-pyroraptor-dbe.notion.site/TRPG-1d3cc9073ee180789446ef30cdc94df8" },
     ],
   },
 ];
