@@ -126,14 +126,14 @@ const CHARACTERS = [
 ];
 
 // ---- 通過シナリオ -------------------------------------------------
-// status: 「継続中」「生還」など。行を押すと takuhoko へ飛びます。
+// status: 「継続中」「生還」など。url がある行だけ個別の卓報告へ飛びます（共有ONのものだけ入れる）。
 const SCENARIOS = [
-  { title: "四季送り", system: "CoC7", pc: "花筏 綴抄", status: "継続中" },
-  { title: "GODARCA", system: "CoC6", pc: "ネツァクス・T・コラプシス", status: "通過" },
+  { title: "四季送り", system: "CoC7", pc: "花筏 綴抄", status: "継続中", url: "https://takuhoko.vercel.app/s/fnlz9zg04jio27xn" },
+  { title: "GODARCA", system: "CoC6", pc: "ネツァクス・T・コラプシス", status: "通過", url: "https://takuhoko.vercel.app/s/xfb6vk8hg2z5tde2" },
   { title: "プルガトリウムの夜", system: "CoC7", pc: "有寿 仁凪", status: "通過" },
   { title: "辜月のN", system: "CoC6", pc: "有名坂 柊都", status: "通過" },
   { title: "鰯と柊", system: "CoC6", pc: "不言", status: "通過" },
-  { title: "ラプラスのクォーター達", system: "CoC6", pc: "ザイデ＝ウーラヌス", status: "通過" },
+  { title: "ラプラスのクォーター達", system: "CoC6", pc: "ザイデ＝ウーラヌス", status: "通過", url: "https://takuhoko.vercel.app/s/d0tz1gvxcw9ki693" },
   { title: "エンジェル・デビル・インプロパー", system: "CoC6", pc: "Welte・Dumortierite", status: "通過" },
 ];
 

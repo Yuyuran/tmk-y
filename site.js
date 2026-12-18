@@ -41,10 +41,12 @@
   var list = document.getElementById("scenario-list");
   if (list && typeof SCENARIOS !== "undefined") {
     SCENARIOS.forEach(function (sc) {
-      var row = el("a", "scenario-row");
-      row.href = TAKUHOKO_URL;
-      row.target = "_blank";
-      row.rel = "noopener";
+      var row = el(sc.url ? "a" : "div", "scenario-row" + (sc.url ? "" : " no-link"));
+      if (sc.url) {
+        row.href = sc.url;
+        row.target = "_blank";
+        row.rel = "noopener";
+      }
       row.appendChild(el("span", "sys-chip", sc.system));
       row.appendChild(el("span", "title", sc.title));
       row.appendChild(el("span", "pc", sc.pc));
