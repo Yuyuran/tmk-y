@@ -972,3 +972,9 @@ body { overflow-x: hidden; }
   .hero, .menu-pill { transition: none; }
   html { scroll-behavior: auto; }
 }
+.rights-note {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-soft, #5a6b8a);
+  margin: 0 0 14px;
+}

@@ -242,4 +242,13 @@
     onScroll();
   })();
 
+  /* ---- 権利表記 ---- */
+  (function () {
+    var foot = document.querySelector(".site-foot");
+    if (!foot) return;
+    var note = el("p", "rights-note");
+    note.innerHTML = "■Do not reupload my art.<br>■Do not use my art for AI training.";
+    foot.insertBefore(note, foot.firstChild);
+  })();
+
 })();
