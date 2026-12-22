@@ -980,3 +980,9 @@ body { overflow-x: hidden; }
   color: var(--ink-soft, #5a6b8a);
   margin: 0 0 14px;
 }
+.house-rules { text-align: left; line-height: 1.8; font-size: 14.5px; }
+.house-rules h3 { color: var(--navy, #1e3a8a); margin: 0 0 12px; }
+.house-rules h4 { color: var(--navy, #1e3a8a); margin: 22px 0 8px; }
+.house-rules p { margin: 12px 0 4px; }
+.house-rules ul { margin: 4px 0 10px; padding-left: 1.4em; }
+.house-rules li { margin: 2px 0; }
