@@ -686,7 +686,9 @@ a.icon-tile:hover .icon {
 .art-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 10px;
+  box-sizing: border-box;
   display: block;
 }
 
