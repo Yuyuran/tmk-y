@@ -24,7 +24,7 @@ const CHARACTERS = [
     scenarios: ["四季送り"],
     color: "#e58aa5",
     initial: "綴",
-    image: "images/hanaikada.jpg",
+    image: "images/gallery/hanaikada_icon.png",
     page: "characters/hanaikada.html",
   },
   {
