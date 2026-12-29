@@ -56,7 +56,7 @@
     name.className = "zukan-name"; name.textContent = pc.name;
     var meta = document.createElement("span");
     meta.className = "zukan-meta";
-    meta.textContent = pc.system + " / " + pc.job;
+    meta.textContent = pc.system + " / " + pc.job + (pc.birthFlower ? " / 誕生花 " + pc.birthFlower.split("（")[0] : "");
     a.appendChild(num); a.appendChild(face); a.appendChild(name); a.appendChild(meta);
     grid.appendChild(a);
   });

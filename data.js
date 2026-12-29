@@ -13,6 +13,7 @@ const TAKUHOKO_URL = "https://takuhoko.vercel.app/p/p400wgjh9seem8z5?view=calend
 const CHARACTERS = [
   {
     id: "hanaikada",
+    birthFlower: "キブシ（出会い・待ち合わせ）", birthStone: "ダイヤモンド",
     name: "花筏 綴抄",
     reading: "はないかだ てっしょう",
     ageSex: "年齢不詳・男",
@@ -30,6 +31,7 @@ const CHARACTERS = [
   },
   {
     id: "zaide",
+    birthFlower: "アイビー（永遠の愛・友情）", birthStone: "ガーネット",
     name: "ザイデ＝ウーラヌス",
     reading: "ざいで・うーらぬす",
     ageSex: "31歳・男",
@@ -48,6 +50,7 @@ const CHARACTERS = [
   },
   {
     id: "iwazu",
+    birthFlower: "カルミア（大きな希望・優美な女性）", birthStone: "アメジスト",
     name: "不言",
     reading: "いわず",
     ageSex: "24歳・男",
@@ -66,6 +69,7 @@ const CHARACTERS = [
   },
   {
     id: "arinasaka",
+    birthFlower: "ヤグルマギク（繊細・優雅）", birthStone: "ダイヤモンド",
     name: "有名坂 柊都",
     reading: "ありなさか しゅうと",
     ageSex: "20歳・男",
@@ -84,6 +88,7 @@ const CHARACTERS = [
   },
   {
     id: "welte",
+    birthFlower: "アルメリア（思いやり・共感）", birthStone: "アメジスト",
     name: "Welte・Dumortierite",
     reading: "うぇるて・でゅもるちぇらいと",
     ageSex: "23歳・男",
@@ -102,6 +107,7 @@ const CHARACTERS = [
   },
   {
     id: "netzach",
+    birthFlower: "フクジュソウ（幸せを招く・永久の幸福）", birthStone: "ガーネット",
     name: "ネツァクス・T・コラプシス",
     reading: "ねつぁくす・とらほど・こらぷしす",
     ageSex: "20歳・女",
@@ -120,6 +126,7 @@ const CHARACTERS = [
   },
   {
     id: "arisu",
+    birthFlower: "ツツジ（節度・慎み）", birthStone: "エメラルド",
     name: "有寿 仁凪",
     reading: "ありす にいな",
     ageSex: "24歳・女",
