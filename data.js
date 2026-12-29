@@ -104,7 +104,7 @@ const CHARACTERS = [
     initial: "W",
     image: "images/welte.jpg",
     page: null,
-    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
+    stats: { STR: 11, CON: 14, POW: 16, DEX: 15, APP: 17, SIZ: 12, INT: 18, EDU: 15 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "netzach",
