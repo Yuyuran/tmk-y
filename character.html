@@ -95,6 +95,22 @@
     });
     body.appendChild(btn);
   }
+
+  var myPieces = (typeof FRAGMENTS !== "undefined" ? FRAGMENTS : []).filter(function (f) { return f.character === pc.id; });
+  if (myPieces.length) {
+    body.appendChild(el("h3", "char-sub", "ピース"));
+    var pl = el("ul", "char-pieces");
+    myPieces.forEach(function (f) {
+      var li = el("li");
+      var a = document.createElement("a");
+      a.href = f.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = f.title;
+      li.appendChild(a);
+      li.appendChild(el("span", "piece-meta", "　" + f.scenario + " / " + f.date + " / 現行❌・未通過❌・自陣相方❌"));
+      pl.appendChild(li);
+    });
+    body.appendChild(pl);
+  }
 })();
 </script>
 </body>

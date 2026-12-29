@@ -82,5 +82,29 @@
   </footer>
 
 </div>
+
+  <section class="card" data-tab="PIECES">
+    <h2><span class="blink">▶</span>ピース</h2>
+    <ul class="char-pieces" id="hana-pieces"></ul>
+    <p class="note">全文は伏せったーで。札は全件 現行❌／未通過❌／自陣・相方❌。</p>
+  </section>
+<script src="../data.js"></script>
+<script>
+(function () {
+  var ul = document.getElementById("hana-pieces");
+  FRAGMENTS.filter(function (f) { return f.character === "hanaikada"; }).forEach(function (f) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = f.url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = f.title;
+    li.appendChild(a);
+    var meta = document.createElement("span");
+    meta.className = "piece-meta";
+    meta.textContent = "　" + f.scenario + " / " + f.date;
+    li.appendChild(meta);
+    ul.appendChild(li);
+  });
+})();
+</script>
 </body>
 </html>
