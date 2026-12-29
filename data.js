@@ -13,6 +13,7 @@ const TAKUHOKO_URL = "https://takuhoko.vercel.app/p/p400wgjh9seem8z5?view=calend
 const CHARACTERS = [
   {
     id: "hanaikada",
+    stats: { STR: 65, CON: 75, POW: 80, DEX: 70, APP: 75, SIZ: 60, INT: 65, EDU: 85 },
     birthFlower: "スオウバナ（豊かな生活）", birthStone: "ローズクォーツ（愛情・慈しみ・自己肯定）",
     name: "花筏 綴抄",
     reading: "はないかだ てっしょう",
@@ -46,7 +47,7 @@ const CHARACTERS = [
     initial: "ザ",
     image: "images/zaide.jpg",
     page: null,
-    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
+    stats: { STR: 14, CON: 13, POW: 20, DEX: 14, APP: 11, SIZ: 15, INT: 17, EDU: 14 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "iwazu",
@@ -65,7 +66,7 @@ const CHARACTERS = [
     initial: "不",
     image: "images/iwazu.jpg",
     page: null,
-    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
+    stats: { STR: 14, CON: 16, POW: 17, DEX: 13, APP: 11, SIZ: 15, INT: 15, EDU: 13 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "arinasaka",
@@ -122,7 +123,7 @@ const CHARACTERS = [
     initial: "ネ",
     image: "images/netzach.jpg",
     page: null,
-    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
+    stats: { STR: 19, CON: 15, POW: 15, DEX: 7, APP: 6, SIZ: 11, INT: 13, EDU: 14 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "arisu",
@@ -141,7 +142,7 @@ const CHARACTERS = [
     initial: "凪",
     image: "images/arisu.jpg",
     page: null,
-    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
+    stats: { STR: 75, CON: 40, POW: 80, DEX: 70, APP: 65, SIZ: 60, INT: 70, EDU: 60 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
 ];
 

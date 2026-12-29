@@ -79,7 +79,7 @@
   if (pc.stats && Object.keys(pc.stats).length) {
     body.appendChild(el("h3", "char-sub", "ステータス"));
     var keys = ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].filter(function(k){return pc.stats[k]!=null;});
-    var max = 21, cx = 110, cy = 100, R = 72;
+    var max = Math.max.apply(null, keys.map(function(k){return pc.stats[k];})) > 21 ? 100 : 21, cx = 110, cy = 100, R = 72;
     var pts = keys.map(function(k,i){
       var a = -Math.PI/2 + i*2*Math.PI/keys.length;
       var r = R * Math.min(pc.stats[k], max) / max;
