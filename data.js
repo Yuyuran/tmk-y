@@ -46,7 +46,7 @@ const CHARACTERS = [
     initial: "ザ",
     image: "images/zaide.jpg",
     page: null,
-    skills: [], // チャットパレット用 { name: "目星", value: 70 }
+    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "iwazu",
@@ -65,7 +65,7 @@ const CHARACTERS = [
     initial: "不",
     image: "images/iwazu.jpg",
     page: null,
-    skills: [], // チャットパレット用 { name: "目星", value: 70 }
+    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "arinasaka",
@@ -84,7 +84,7 @@ const CHARACTERS = [
     initial: "柊",
     image: "images/arinasaka.jpg",
     page: null,
-    skills: [], // チャットパレット用 { name: "目星", value: 70 }
+    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "welte",
@@ -103,7 +103,7 @@ const CHARACTERS = [
     initial: "W",
     image: "images/welte.jpg",
     page: null,
-    skills: [], // チャットパレット用 { name: "目星", value: 70 }
+    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "netzach",
@@ -122,7 +122,7 @@ const CHARACTERS = [
     initial: "ネ",
     image: "images/netzach.jpg",
     page: null,
-    skills: [], // チャットパレット用 { name: "目星", value: 70 }
+    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
     id: "arisu",
@@ -141,7 +141,7 @@ const CHARACTERS = [
     initial: "凪",
     image: "images/arisu.jpg",
     page: null,
-    skills: [], // チャットパレット用 { name: "目星", value: 70 }
+    stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
 ];
 

@@ -76,26 +76,26 @@
   (pc.scenarios || []).forEach(function (s) { ul.appendChild(el("li", null, s)); });
   body.appendChild(ul);
 
-  body.appendChild(el("h3", "char-sub", "チャットパレット"));
-  var skills = pc.skills || [];
-  if (!skills.length) {
-    body.appendChild(el("p", "note", "技能はまだ登録されていません。"));
-  } else {
-    var lines = skills.map(function (s) {
-      return "1d100<=" + s.value + " 【" + s.name + "】";
-    });
-    var pre = el("pre", "palette", lines.join("\n"));
-    body.appendChild(pre);
-    var btn = el("button", "palette-copy", "パレットをコピー");
-    btn.addEventListener("click", function () {
-      navigator.clipboard.writeText(lines.join("\n")).then(function () {
-        btn.textContent = "コピーしました";
-        setTimeout(function () { btn.textContent = "パレットをコピー"; }, 1600);
-      });
-    });
-    body.appendChild(btn);
+  if (pc.stats && Object.keys(pc.stats).length) {
+    body.appendChild(el("h3", "char-sub", "ステータス"));
+    var keys = ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].filter(function(k){return pc.stats[k]!=null;});
+    var max = 21, cx = 110, cy = 100, R = 72;
+    var pts = keys.map(function(k,i){
+      var a = -Math.PI/2 + i*2*Math.PI/keys.length;
+      var r = R * Math.min(pc.stats[k], max) / max;
+      return (cx + r*Math.cos(a)).toFixed(1) + "," + (cy + r*Math.sin(a)).toFixed(1);
+    }).join(" ");
+    var labels = keys.map(function(k,i){
+      var a = -Math.PI/2 + i*2*Math.PI/keys.length;
+      var x = cx + (R+16)*Math.cos(a), y = cy + (R+16)*Math.sin(a);
+      return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" font-size="11" fill="currentColor">'+k+" "+pc.stats[k]+"</text>";
+    }).join("");
+    var svg = document.createElement("div");
+    svg.innerHTML = '<svg viewBox="0 0 220 200" width="220" role="img" aria-label="ステータスチャート">'
+      + '<polygon points="'+pts+'" fill="var(--theme)" fill-opacity="0.35" stroke="var(--theme)" stroke-width="2"/>'
+      + labels + '</svg>';
+    body.appendChild(svg);
   }
-
   var myPieces = (typeof FRAGMENTS !== "undefined" ? FRAGMENTS : []).filter(function (f) { return f.character === pc.id; });
   if (myPieces.length) {
     body.appendChild(el("h3", "char-sub", "ピース"));
