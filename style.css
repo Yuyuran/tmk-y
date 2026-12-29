@@ -1005,3 +1005,8 @@ body { overflow-x: hidden; }
 .palette-copy { padding: 8px 18px; border-radius: 999px; border: 2px solid var(--theme, #1e3a8a); background: #fff; font-weight: 700; cursor: pointer; }
 .char-pieces { line-height: 1.9; padding-left: 1.2em; }
 .piece-meta { font-size: 12px; opacity: .7; }
+
+.san-gauge { margin: 12px 0; max-width: 320px; }
+.san-label { font-size: 13px; margin-bottom: 4px; }
+.san-bar { height: 12px; border: 2px solid var(--theme, #1e3a8a); border-radius: 6px; overflow: hidden; background: #fff; }
+.san-fill { height: 100%; background: var(--theme, #1e3a8a); }

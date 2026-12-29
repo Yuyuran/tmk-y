@@ -109,6 +109,13 @@
       + '<p class="note">外枠が最大値（' + max + '）、補助線は25％刻みです。</p>';
     body.appendChild(svg);
   }
+  if (pc.san != null) {
+    var sanWrap = el("div", "san-gauge");
+    var pct = Math.min(pc.san, 99) / 99 * 100;
+    sanWrap.innerHTML = '<div class="san-label">SAN ' + pc.san + ' / 99</div>'
+      + '<div class="san-bar"><div class="san-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+    body.appendChild(sanWrap);
+  }
   var myPieces = (typeof FRAGMENTS !== "undefined" ? FRAGMENTS : []).filter(function (f) { return f.character === pc.id; });
   if (myPieces.length) {
     body.appendChild(el("h3", "char-sub", "ピース"));

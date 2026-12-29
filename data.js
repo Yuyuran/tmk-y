@@ -12,7 +12,7 @@ const TAKUHOKO_URL = "https://takuhoko.vercel.app/p/p400wgjh9seem8z5?view=calend
 // page: キャラ個別ページへの相対パス。まだ無い子は null（「準備中」表示）
 const CHARACTERS = [
   {
-    id: "hanaikada",
+    id: "hanaikada", san: 80,
     stats: { STR: 65, CON: 75, POW: 80, DEX: 70, APP: 75, SIZ: 60, INT: 65, EDU: 85 },
     birthFlower: "スオウバナ（豊かな生活）", birthStone: "ローズクォーツ（愛情・慈しみ・自己肯定）",
     name: "花筏 綴抄",
@@ -31,7 +31,7 @@ const CHARACTERS = [
     page: "characters/hanaikada.html",
   },
   {
-    id: "zaide",
+    id: "zaide", san: 84,
     birthFlower: "スイセン（自己愛）", birthStone: "アメジスト（心の平穏・誠実・ひらめき）",
     name: "ザイデ＝ウーラヌス",
     reading: "ざいで・うーらぬす",
@@ -50,7 +50,7 @@ const CHARACTERS = [
     stats: { STR: 14, CON: 13, POW: 20, DEX: 14, APP: 11, SIZ: 15, INT: 17, EDU: 14 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
-    id: "iwazu",
+    id: "iwazu", san: 85,
     birthFlower: "コブシ（友情）", birthStone: "フローライト（集中・明晰・ひらめき）",
     name: "不言",
     reading: "いわず",
@@ -88,7 +88,7 @@ const CHARACTERS = [
     stats: {}, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
-    id: "welte",
+    id: "welte", san: 80,
     birthFlower: "パンジー（もの思い）", birthStone: "フローライト（集中・明晰・ひらめき）",
     name: "Welte・Dumortierite",
     reading: "うぇるて・でゅもるちぇらいと",
@@ -107,7 +107,7 @@ const CHARACTERS = [
     stats: { STR: 11, CON: 14, POW: 16, DEX: 15, APP: 17, SIZ: 12, INT: 18, EDU: 15 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
-    id: "netzach",
+    id: "netzach", san: 54,
     birthFlower: "フクジュソウ（幸せを招く）", birthStone: "ラピスラズリ（知恵・真実・判断）",
     name: "ネツァクス・T・コラプシス",
     reading: "ねつぁくす・とらほど・こらぷしす",
@@ -126,7 +126,7 @@ const CHARACTERS = [
     stats: { STR: 19, CON: 15, POW: 15, DEX: 7, APP: 6, SIZ: 11, INT: 13, EDU: 14 }, // STR/CON/POW/DEX/APP/SIZ/INT/EDU（公開可）。技能値・チャットパレットは載せない // チャットパレット用 { name: "目星", value: 70 }
   },
   {
-    id: "arisu",
+    id: "arisu", san: 80,
     birthFlower: "シャクヤク（恥じらい）", birthStone: "翡翠（長寿・健やかさ・徳）",
     name: "有寿 仁凪",
     reading: "ありす にいな",
