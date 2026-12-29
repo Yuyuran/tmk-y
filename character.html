@@ -46,20 +46,20 @@
     return e;
   }
 
-  var head = el("div", "char-head");
-  var face = el("span", "zukan-face char-face");
-  if (pc.image) {
-    var img = document.createElement("img");
-    img.src = pc.image; img.alt = pc.name;
-    img.onerror = function () { face.textContent = pc.initial; };
-    face.appendChild(img);
-  } else { face.textContent = pc.initial; }
-  var titles = el("div");
-  titles.appendChild(el("h2", null, pc.name));
-  titles.appendChild(el("p", "note", pc.reading + " / " + pc.system));
-  head.appendChild(face); head.appendChild(titles);
-  body.appendChild(head);
+  var hero = el("div", "char-hero");
+  var figure = el("div", "char-figure");
+  if (pc.fullImage || pc.image) {
+    var fimg = document.createElement("img");
+    fimg.src = pc.fullImage || pc.image; fimg.alt = pc.name + " 全身図";
+    fimg.onerror = function () { figure.textContent = pc.initial; figure.classList.add("char-figure-initial"); };
+    figure.appendChild(fimg);
+  } else { figure.textContent = pc.initial; figure.classList.add("char-figure-initial"); }
+  hero.appendChild(figure);
 
+  var panel = el("div", "char-panel");
+  panel.appendChild(el("p", "char-panel-label", "CHARACTER DATA"));
+  panel.appendChild(el("h2", null, pc.name));
+  panel.appendChild(el("p", "note", pc.reading + " / " + pc.system));
   var rows = [
     ["年齢・性別", pc.ageSex], ["職業", pc.job], ["誕生日", pc.birthday],
     ["一人称・二人称", pc.pronouns], ["誕生花", pc.birthFlower || "—"], ["守護石", pc.birthStone || "—"], ["性格", pc.personality], ["年代", pc.era]
@@ -69,7 +69,9 @@
     dl.appendChild(el("dt", null, r[0]));
     dl.appendChild(el("dd", null, r[1]));
   });
-  body.appendChild(dl);
+  panel.appendChild(dl);
+  hero.appendChild(panel);
+  body.appendChild(hero);
 
   body.appendChild(el("h3", "char-sub", "参加シナリオ"));
   var ul = el("ul", "char-scenarios");
