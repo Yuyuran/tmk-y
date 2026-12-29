@@ -1010,3 +1010,9 @@ body { overflow-x: hidden; }
 .san-label { font-size: 13px; margin-bottom: 4px; }
 .san-bar { height: 12px; border: 2px solid var(--theme, #1e3a8a); border-radius: 6px; overflow: hidden; background: #fff; }
 .san-fill { height: 100%; background: var(--theme, #1e3a8a); }
+
+.color-matrix { overflow-x: auto; }
+.matrix-table { border-collapse: collapse; font-size: 12px; }
+.matrix-table th, .matrix-table td { border: 1px solid rgba(30,58,138,.25); padding: 4px; text-align: center; min-width: 34px; height: 34px; }
+.matrix-rowhead { text-align: left; white-space: nowrap; }
+.matrix-chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.2); }
