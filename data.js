@@ -207,6 +207,13 @@ const LINK_GROUPS = [
       { name: "takuhoko（卓報告・PC一覧・カレンダー）", url: TAKUHOKO_URL },
     ],
   },
+  {
+    title: "各種参考",
+    links: [
+      { name: "日比谷花壇「365日の誕生花・花言葉・由来」", url: "https://www.hibiyakadan.com/ext/hanakotoba/" },
+      { name: "ジオ「365日の守護石・誕生石一覧」", url: "https://app.geo-stone.net/destiny/birthdays/04-06" },
+    ],
+  },
 ];
 
 // ---- イラストギャラリー -------------------------------------------
