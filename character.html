@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャラクター — tmk.y</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <span class="shelf-label">PERSONAL STORAGE</span>
+    <h1>tmk.y</h1>
+    <p class="subtitle">TEN NI MAIFURU KAGURAUTA</p>
+  </header>
+
+  <section class="card char-card" id="char-card" data-tab="CHARACTER FILE">
+    <div id="char-body"></div>
+  </section>
+
+  <footer class="site-foot">
+    <a class="back-door" href="zukan.html">← キャラ図鑑に戻る</a>
+    <div class="copy">Copyright © tmk.y</div>
+  </footer>
+
+</div>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("id");
+  var pc = CHARACTERS.find(function (c) { return c.id === id; }) || CHARACTERS[0];
+  document.title = pc.name + " — tmk.y";
+  var card = document.getElementById("char-card");
+  card.style.setProperty("--theme", pc.color);
+  var body = document.getElementById("char-body");
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  var head = el("div", "char-head");
+  var face = el("span", "zukan-face char-face");
+  if (pc.image) {
+    var img = document.createElement("img");
+    img.src = pc.image; img.alt = pc.name;
+    img.onerror = function () { face.textContent = pc.initial; };
+    face.appendChild(img);
+  } else { face.textContent = pc.initial; }
+  var titles = el("div");
+  titles.appendChild(el("h2", null, pc.name));
+  titles.appendChild(el("p", "note", pc.reading + " / " + pc.system));
+  head.appendChild(face); head.appendChild(titles);
+  body.appendChild(head);
+
+  var rows = [
+    ["年齢・性別", pc.ageSex], ["職業", pc.job], ["誕生日", pc.birthday],
+    ["一人称・二人称", pc.pronouns], ["性格", pc.personality], ["年代", pc.era]
+  ];
+  var dl = el("dl", "char-status");
+  rows.forEach(function (r) {
+    dl.appendChild(el("dt", null, r[0]));
+    dl.appendChild(el("dd", null, r[1]));
+  });
+  body.appendChild(dl);
+
+  body.appendChild(el("h3", "char-sub", "参加シナリオ"));
+  var ul = el("ul", "char-scenarios");
+  (pc.scenarios || []).forEach(function (s) { ul.appendChild(el("li", null, s)); });
+  body.appendChild(ul);
+
+  body.appendChild(el("h3", "char-sub", "チャットパレット"));
+  var skills = pc.skills || [];
+  if (!skills.length) {
+    body.appendChild(el("p", "note", "技能はまだ登録されていません。"));
+  } else {
+    var lines = skills.map(function (s) {
+      return "1d100<=" + s.value + " 【" + s.name + "】";
+    });
+    var pre = el("pre", "palette", lines.join("\n"));
+    body.appendChild(pre);
+    var btn = el("button", "palette-copy", "パレットをコピー");
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(lines.join("\n")).then(function () {
+        btn.textContent = "コピーしました";
+        setTimeout(function () { btn.textContent = "パレットをコピー"; }, 1600);
+      });
+    });
+    body.appendChild(btn);
+  }
+})();
+</script>
+</body>
+</html>

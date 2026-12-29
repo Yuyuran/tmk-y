@@ -12,6 +12,7 @@ const TAKUHOKO_URL = "https://takuhoko.vercel.app/p/p400wgjh9seem8z5?view=calend
 // page: キャラ個別ページへの相対パス。まだ無い子は null（「準備中」表示）
 const CHARACTERS = [
   {
+    id: "hanaikada",
     name: "花筏 綴抄",
     reading: "はないかだ てっしょう",
     ageSex: "年齢不詳・男",
@@ -28,6 +29,7 @@ const CHARACTERS = [
     page: "characters/hanaikada.html",
   },
   {
+    id: "zaide",
     name: "ザイデ＝ウーラヌス",
     reading: "ざいで・うーらぬす",
     ageSex: "31歳・男",
@@ -42,8 +44,10 @@ const CHARACTERS = [
     initial: "ザ",
     image: "images/zaide.jpg",
     page: null,
+    skills: [], // チャットパレット用 { name: "目星", value: 70 }
   },
   {
+    id: "iwazu",
     name: "不言",
     reading: "いわず",
     ageSex: "24歳・男",
@@ -58,8 +62,10 @@ const CHARACTERS = [
     initial: "不",
     image: "images/iwazu.jpg",
     page: null,
+    skills: [], // チャットパレット用 { name: "目星", value: 70 }
   },
   {
+    id: "arinasaka",
     name: "有名坂 柊都",
     reading: "ありなさか しゅうと",
     ageSex: "20歳・男",
@@ -74,8 +80,10 @@ const CHARACTERS = [
     initial: "柊",
     image: "images/arinasaka.jpg",
     page: null,
+    skills: [], // チャットパレット用 { name: "目星", value: 70 }
   },
   {
+    id: "welte",
     name: "Welte・Dumortierite",
     reading: "うぇるて・でゅもるちぇらいと",
     ageSex: "23歳・男",
@@ -90,8 +98,10 @@ const CHARACTERS = [
     initial: "W",
     image: "images/welte.jpg",
     page: null,
+    skills: [], // チャットパレット用 { name: "目星", value: 70 }
   },
   {
+    id: "netzach",
     name: "ネツァクス・T・コラプシス",
     reading: "ねつぁくす・とらほど・こらぷしす",
     ageSex: "20歳・女",
@@ -106,8 +116,10 @@ const CHARACTERS = [
     initial: "ネ",
     image: "images/netzach.jpg",
     page: null,
+    skills: [], // チャットパレット用 { name: "目星", value: 70 }
   },
   {
+    id: "arisu",
     name: "有寿 仁凪",
     reading: "ありす にいな",
     ageSex: "24歳・女",
@@ -122,6 +134,7 @@ const CHARACTERS = [
     initial: "凪",
     image: "images/arisu.jpg",
     page: null,
+    skills: [], // チャットパレット用 { name: "目星", value: 70 }
   },
 ];
 

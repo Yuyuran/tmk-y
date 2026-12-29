@@ -13,8 +13,8 @@
   var wall = document.getElementById("icon-wall");
   if (wall && typeof CHARACTERS !== "undefined") {
     CHARACTERS.forEach(function (pc) {
-      var tile = el(pc.page ? "a" : "div", "icon-tile" + (pc.page ? "" : " is-soon"));
-      if (pc.page) tile.href = pc.page;
+      var tile = el("a", "icon-tile");
+      tile.href = pc.page || ("character.html?id=" + pc.id);
       tile.title = pc.name + "（" + pc.reading + "）";
 
       var icon = el("span", "icon", pc.initial);
@@ -32,7 +32,6 @@
       tile.appendChild(icon);
       tile.appendChild(el("span", "name", pc.name));
       tile.appendChild(el("span", "sys", pc.system + " / " + pc.era));
-      if (!pc.page) tile.appendChild(el("span", "soon", "file 準備中"));
       wall.appendChild(tile);
     });
   }
