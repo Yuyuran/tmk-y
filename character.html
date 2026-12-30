@@ -68,29 +68,15 @@
   hero.appendChild(figure);
 
   var panel = el("div", "profile-panel");
-  panel.appendChild(el("h3", null, "STATUS"));
-  var rows = [
-    ["年齢・性別", pc.ageSex], ["職業", pc.job], ["誕生日", pc.birthday],
-    ["一人称・二人称", pc.pronouns], ["誕生花", pc.birthFlower || "—"], ["守護石", pc.birthStone || "—"], ["性格", pc.personality], ["年代", pc.era]
-  ];
-  var srows = el("div", "status-rows");
-  rows.forEach(function (r) {
-    var row = el("div", "status-row");
-    row.appendChild(el("span", "label", r[0]));
-    row.appendChild(el("span", "value", r[1]));
-    srows.appendChild(row);
-  });
-  panel.appendChild(srows);
-  hero.appendChild(panel);
-  body.appendChild(hero);
-
-  body.appendChild(el("h3", "char-sub", "参加シナリオ"));
-  var ul = el("ul", "char-scenarios");
-  (pc.scenarios || []).forEach(function (s) { ul.appendChild(el("li", null, s)); });
-  body.appendChild(ul);
-
+  if (pc.san != null) {
+    var sanWrap = el("div", "san-gauge");
+    var pct = Math.min(pc.san, 99) / 99 * 100;
+    sanWrap.innerHTML = '<div class="san-label">SAN ' + pc.san + ' / 99</div>'
+      + '<div class="san-bar"><div class="san-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+    panel.appendChild(sanWrap);
+  }
   if (pc.stats && Object.keys(pc.stats).length) {
-    body.appendChild(el("h3", "char-sub", "ステータス"));
+    panel.appendChild(el("h3", null, "ステータス"));
     var keys = ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].filter(function(k){return pc.stats[k]!=null;});
     var max = Math.max.apply(null, keys.map(function(k){return pc.stats[k];})) > 21 ? 100 : 21, cx = 110, cy = 100, R = 72;
     var pts = keys.map(function(k,i){
@@ -120,15 +106,29 @@
       + '<polygon points="'+pts+'" fill="var(--theme)" fill-opacity="0.35" stroke="var(--theme)" stroke-width="2"/>'
       + labels + '</svg>'
       + '<p class="note">外枠が最大値（' + max + '）、補助線は25％刻みです。</p>';
-    body.appendChild(svg);
+    panel.appendChild(svg);
   }
-  if (pc.san != null) {
-    var sanWrap = el("div", "san-gauge");
-    var pct = Math.min(pc.san, 99) / 99 * 100;
-    sanWrap.innerHTML = '<div class="san-label">SAN ' + pc.san + ' / 99</div>'
-      + '<div class="san-bar"><div class="san-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
-    body.appendChild(sanWrap);
-  }
+  panel.appendChild(el("h3", null, "STATUS"));
+  var rows = [
+    ["年齢・性別", pc.ageSex], ["職業", pc.job], ["誕生日", pc.birthday],
+    ["一人称・二人称", pc.pronouns], ["誕生花", pc.birthFlower || "—"], ["守護石", pc.birthStone || "—"], ["性格", pc.personality], ["年代", pc.era]
+  ];
+  var srows = el("div", "status-rows");
+  rows.forEach(function (r) {
+    var row = el("div", "status-row");
+    row.appendChild(el("span", "label", r[0]));
+    row.appendChild(el("span", "value", r[1]));
+    srows.appendChild(row);
+  });
+  panel.appendChild(srows);
+  hero.appendChild(panel);
+  body.appendChild(hero);
+
+  body.appendChild(el("h3", "char-sub", "参加シナリオ"));
+  var ul = el("ul", "char-scenarios");
+  (pc.scenarios || []).forEach(function (s) { ul.appendChild(el("li", null, s)); });
+  body.appendChild(ul);
+
   var myPieces = (typeof FRAGMENTS !== "undefined" ? FRAGMENTS : []).filter(function (f) { return f.character === pc.id; });
   if (myPieces.length) {
     body.appendChild(el("h3", "char-sub", "ピース"));
