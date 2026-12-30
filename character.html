@@ -56,6 +56,10 @@
   fileTop.querySelector(".reading").textContent = pc.reading;
   fileTop.querySelector(".sys-pill").textContent = "TRPG(" + pc.system + ")";
   body.appendChild(fileTop);
+  if (pc.quote) {
+    var q = el("blockquote", "char-quote", "「" + pc.quote + "」");
+    body.appendChild(q);
+  }
 
   var hero = el("div", "file-body char-file-body");
   var figure = el("div", "art-frame");
@@ -111,13 +115,17 @@
   panel.appendChild(el("h3", null, "STATUS"));
   var rows = [
     ["年齢・性別", pc.ageSex], ["職業", pc.job], ["誕生日", pc.birthday],
-    ["一人称・二人称", pc.pronouns], ["誕生花", pc.birthFlower || "—"], ["守護石", pc.birthStone || "—"], ["性格", pc.personality], ["年代", pc.era]
+    ["一人称・二人称", pc.pronouns], ["誕生花", pc.birthFlower || "—"], ["守護石", pc.birthStone || "—"], ["性格", pc.personality], ["年代", pc.era], ["イメージカラー", pc.color]
   ];
   var srows = el("div", "status-rows");
   rows.forEach(function (r) {
     var row = el("div", "status-row");
     row.appendChild(el("span", "label", r[0]));
-    row.appendChild(el("span", "value", r[1]));
+    if (r[0] === "イメージカラー") {
+      var v = el("span", "value");
+      v.innerHTML = '<span class="color-chip" style="background:' + pc.color + '"></span>' + pc.color;
+      row.appendChild(v);
+    } else { row.appendChild(el("span", "value", r[1])); }
     srows.appendChild(row);
   });
   panel.appendChild(srows);
@@ -131,7 +139,12 @@
 
   var myPieces = (typeof FRAGMENTS !== "undefined" ? FRAGMENTS : []).filter(function (f) { return f.character === pc.id; });
   if (myPieces.length) {
-    body.appendChild(el("h3", "char-sub", "ピース"));
+    var det = document.createElement("details");
+    det.className = "char-accordion";
+    var sum = document.createElement("summary");
+    sum.textContent = "ピース（ネタバレ注意・タップで開く）";
+    det.appendChild(sum);
+    body.appendChild(det);
     var pl = el("ul", "char-pieces");
     myPieces.forEach(function (f) {
       var li = el("li");
@@ -142,7 +155,7 @@
       li.appendChild(el("span", "piece-meta", "　" + f.scenario + " / " + f.date + " / 現行❌・未通過❌・自陣相方❌"));
       pl.appendChild(li);
     });
-    body.appendChild(pl);
+    det.appendChild(pl);
   }
 })();
 </script>
