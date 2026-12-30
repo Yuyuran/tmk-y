@@ -28,7 +28,7 @@ const CHARACTERS = [
     color: "#e58aa5",
     initial: "綴",
     image: "images/gallery/hanaikada_icon.png", fullImage: "images/gallery/hanaikada.png",
-    page: "characters/hanaikada.html",
+    page: null,
   },
   {
     id: "zaide", san: 84,
