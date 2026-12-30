@@ -260,3 +260,14 @@ const FRAGMENTS = [
   { scenario: "606号室の辺獄", kind: "感想", title: "1陣は読まないで。今ね○…", body: "", date: "2025-12-11",
     flags: { current: false, unplayed: false, party: false }, url: "https://fusetter.com/tw/uQhPebhu" },
 ];
+
+// 最近の更新（新しい順に上に足す）
+const UPDATES = [
+  { date: "2026-12-30", text: "キャラページを資料集の形に統一。イメージカラーをtakuhokoの色に" },
+  { date: "2026-12-29", text: "キャラ図鑑と色相環、誕生花・守護石、ステータスチャートとSANゲージを追加" },
+  { date: "2026-12-23", text: "奥の部屋にCoC6版ハウスルールを掲載" },
+  { date: "2026-12-18", text: "通過シナリオの個別リンク化、権利表記を追加" },
+  { date: "2026-12-14", text: "ピースの棚と曲線ヒーロー、スクロールメニューを追加" },
+  { date: "2026-12-11", text: "イラストギャラリーを追加" },
+  { date: "2026-12-10", text: "GitHub Pagesに保管庫を開設" }
+];

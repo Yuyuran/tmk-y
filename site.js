@@ -253,3 +253,16 @@
   })();
 
 })();
+
+// 最近の更新
+(function () {
+  var ul = document.getElementById("update-log");
+  if (!ul || typeof UPDATES === "undefined") return;
+  UPDATES.slice(0, 5).forEach(function (u) {
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="update-date"></span> ';
+    li.querySelector(".update-date").textContent = u.date;
+    li.appendChild(document.createTextNode(u.text));
+    ul.appendChild(li);
+  });
+})();
