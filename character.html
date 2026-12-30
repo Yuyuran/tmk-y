@@ -46,30 +46,41 @@
     return e;
   }
 
-  var hero = el("div", "char-hero");
-  var figure = el("div", "char-figure");
+  var idx = CHARACTERS.indexOf(pc);
+  var fileTop = el("div", "file-top char-file-top");
+  fileTop.innerHTML = '<div class="file-no"><span class="small">CHARACTER FILE</span><span class="big">'
+    + String(idx + 1).padStart(3, "0") + '</span></div>'
+    + '<div class="file-title"><div class="kicker"><span class="blink">▶</span> TMK.Y ARCHIVE</div>'
+    + '<h1></h1><div class="reading"></div><span class="sys-pill"></span></div>';
+  fileTop.querySelector("h1").textContent = pc.name;
+  fileTop.querySelector(".reading").textContent = pc.reading;
+  fileTop.querySelector(".sys-pill").textContent = "TRPG(" + pc.system + ")";
+  body.appendChild(fileTop);
+
+  var hero = el("div", "file-body char-file-body");
+  var figure = el("div", "art-frame");
   if (pc.fullImage || pc.image) {
     var fimg = document.createElement("img");
     fimg.src = pc.fullImage || pc.image; fimg.alt = pc.name + " 全身図";
-    fimg.onerror = function () { figure.textContent = pc.initial; figure.classList.add("char-figure-initial"); };
+    fimg.onerror = function () { figure.innerHTML = '<div class="art-initial">' + pc.initial + '</div>'; };
     figure.appendChild(fimg);
-  } else { figure.textContent = pc.initial; figure.classList.add("char-figure-initial"); }
+  } else { figure.innerHTML = '<div class="art-initial">' + pc.initial + '</div>'; }
   hero.appendChild(figure);
 
-  var panel = el("div", "char-panel");
-  panel.appendChild(el("p", "char-panel-label", "CHARACTER DATA"));
-  panel.appendChild(el("h2", null, pc.name));
-  panel.appendChild(el("p", "note", pc.reading + " / " + pc.system));
+  var panel = el("div", "profile-panel");
+  panel.appendChild(el("h3", null, "STATUS"));
   var rows = [
     ["年齢・性別", pc.ageSex], ["職業", pc.job], ["誕生日", pc.birthday],
     ["一人称・二人称", pc.pronouns], ["誕生花", pc.birthFlower || "—"], ["守護石", pc.birthStone || "—"], ["性格", pc.personality], ["年代", pc.era]
   ];
-  var dl = el("dl", "char-status");
+  var srows = el("div", "status-rows");
   rows.forEach(function (r) {
-    dl.appendChild(el("dt", null, r[0]));
-    dl.appendChild(el("dd", null, r[1]));
+    var row = el("div", "status-row");
+    row.appendChild(el("span", "label", r[0]));
+    row.appendChild(el("span", "value", r[1]));
+    srows.appendChild(row);
   });
-  panel.appendChild(dl);
+  panel.appendChild(srows);
   hero.appendChild(panel);
   body.appendChild(hero);
 
